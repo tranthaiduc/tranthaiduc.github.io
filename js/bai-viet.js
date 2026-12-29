@@ -62,19 +62,33 @@
     });
   });
 
-  // Social Clip: hiện 12 bài, bấm nút để xem các bài còn lại
-  var button = document.querySelector('.more-posts');
-  var extra = Array.prototype.slice.call(button ? button.previousElementSibling.querySelectorAll('.post') : [], 12);
-  if (button && extra.length) {
-    var toggle = function (hide) {
-      extra.forEach(function (post) { post.hidden = hide; });
-      button.textContent = hide ? 'Show ' + extra.length + ' more' : 'Show less';
-      button.setAttribute('aria-expanded', String(!hide));
+  // See more: News và Social Clip hiện 6 bài đầu, Social Banner hiện 6 banner đầu mỗi mùa
+  function seeMore(list, items, limit, name) {
+    var rest = Array.prototype.slice.call(items, limit);
+    if (!rest.length) return;
+    var more = document.createElement('button');
+    var setHidden = function (hide) {
+      rest.forEach(function (item) { item.hidden = hide; });
+      more.textContent = hide ? 'See more' : 'See less';
+      more.setAttribute('aria-label', more.textContent + ', ' + name);
+      more.setAttribute('aria-expanded', String(!hide));
     };
-    button.hidden = false;
-    toggle(true);
-    button.addEventListener('click', function () { toggle(!extra[0].hidden); });
+    more.type = 'button';
+    more.className = 'see-more';
+    more.addEventListener('click', function () {
+      var hide = !rest[0].hidden;
+      setHidden(hide);
+      if (hide) more.scrollIntoView({ block: 'center' });
+    });
+    list.after(more);
+    setHidden(true);
   }
+  document.querySelectorAll('.posts').forEach(function (list) {
+    seeMore(list, list.querySelectorAll('.post'), 6, list.previousElementSibling.textContent);
+  });
+  document.querySelectorAll('.season').forEach(function (season) {
+    seeMore(season.querySelector('.posters'), season.querySelectorAll('.posters a'), 6, season.querySelector('h5').textContent);
+  });
 
   // Social Banner: bấm vào banner thì mở ảnh lớn, xem tiếp bằng nút hoặc phím mũi tên
   var banners = Array.prototype.slice.call(document.querySelectorAll('.banners .posters a'));
@@ -113,7 +127,10 @@
     zoom.querySelector('.close').addEventListener('click', function () { zoom.close(); });
     zoom.addEventListener('click', function (e) { if (e.target === zoom) zoom.close(); });
     // Đóng xong thì trỏ về banner đang xem
-    zoom.addEventListener('close', function () { banners[current].focus(); });
+    zoom.addEventListener('close', function () {
+      if (banners[current].hidden) banners[current].closest('.season').querySelector('.see-more').click();
+      banners[current].focus();
+    });
   }
 
   // Thanh chuyển mục: đếm số bài và đánh dấu mục đang xem
