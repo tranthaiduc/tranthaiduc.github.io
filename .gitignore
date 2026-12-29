@@ -1,0 +1,12 @@
+# Chỉ đưa lên GitHub những file trang web cần dùng, mọi thứ khác bị bỏ qua
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/css/
+!/js/
+!/images/
+/css/du-an.css
+/images/fairplay/
+Thumbs.db
+desktop.ini
