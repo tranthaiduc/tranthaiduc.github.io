@@ -213,7 +213,14 @@ dialog.wide { width: min(62rem, calc(100% - 1.5rem)); }
 .sail-flag a { border-radius: 0 100% 0 0 / 0 21% 0 0; overflow: hidden; } /* bo theo dáng cờ thật */
 .prizes { grid-template-columns: 664fr 444fr; } /* decal tròn và standee cao bằng nhau */
 .prizes .backdrop, .prizes .trophy-decals { grid-column: 1 / -1; }
+.stack .standee { width: 60%; }
+.badges { grid-template-columns: 1fr 1.35fr; } /* bốn ấn phẩm nhỏ xếp cạnh standee */
+.badges figure { grid-column: 1; }
+.badges .backdrop { grid-column: 1 / -1; }
+.badges .standee { grid-area: 2 / 2 / span 4; }
 .operations figure:only-child { grid-column: 1 / -1; }
+.operations.many { grid-template-columns: 1fr 1fr; gap: 1rem; }
+.operations.many figure:first-child:nth-last-child(odd) { grid-column: 1 / -1; } /* lẻ ảnh thì ảnh đầu chiếm cả hàng */
 
 /* Banner phóng lớn */
 .zoom { width: fit-content; max-width: calc(100% - 1.5rem); overflow: hidden; }
@@ -246,7 +253,18 @@ footer { border-top: var(--hair) solid var(--line); }
   .materials .sail-flag { grid-area: 3 / 3 / span 2; }
   .prizes { grid-template-columns: 1009fr 664fr 444fr; }
   .prizes .trophy-decals { grid-column: auto; }
+  .stack { grid-template-columns: 3.52fr 1fr; } /* standee cao bằng backdrop và banner cộng lại */
+  .stack figure { grid-column: 1; }
+  .stack .standee { grid-area: 1 / 2 / span 2; width: auto; }
+  .badges { grid-template-columns: 1fr 1fr .65fr; }
+  .badges .placard-b, .badges .medal-decals { grid-column: 2; }
+  .badges .placard-b { grid-row: 2; }
+  .badges .medal-decals { grid-row: 3; }
+  .badges .standee { grid-area: 2 / 3 / span 2; }
   .operations { grid-template-columns: 1fr 1fr; }
+  .operations.many { grid-template-columns: repeat(3, 1fr); }
+  .operations.many figure:first-child:nth-last-child(odd) { grid-column: auto; }
+  .operations.many figure:first-child:nth-last-child(3n + 1) { grid-column: 1 / -1; }
   .season .see-more { grid-column: 2; margin-top: -.75rem; }
 }
 /* ---------- Máy tính ---------- */
