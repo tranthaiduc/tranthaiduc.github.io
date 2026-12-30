@@ -4,7 +4,7 @@ Chỉ đọc trang công khai của VNF1, không cần mật khẩu. Chỉ dùng
 
   python .github/vnf1/sync.py                 tìm bài mới và thêm vào trang
   python .github/vnf1/sync.py --dry-run       chỉ xem có bài nào mới, không ghi gì
-  python .github/vnf1/sync.py --url LINK      thêm đúng một bài
+  python .github/vnf1/sync.py --url LINK      thêm đúng một bài, kể cả bài cũ
 """
 import argparse
 import html
