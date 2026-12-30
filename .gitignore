@@ -6,7 +6,9 @@
 !/css/
 !/js/
 !/images/
+!/.github/
 /css/du-an.css
 /images/fairplay/
 Thumbs.db
 desktop.ini
+__pycache__/

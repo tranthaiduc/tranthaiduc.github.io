@@ -1,0 +1,65 @@
+# Tự thêm bài mới của Thái Đức trên vnf1.com vào mục News.
+# Chạy tay: tab Actions > VNF1 News > Run workflow.
+name: VNF1 News
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/vnf1/sync.py", ".github/workflows/vnf1-news.yml"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: vnf1-news
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/cache/restore@v5
+        with:
+          path: .vnf1-cache
+          key: vnf1-checked-${{ github.run_id }}
+          restore-keys: vnf1-checked-
+
+      - name: Tìm bài mới
+        run: python3 .github/vnf1/sync.py
+
+      - name: Đăng bài mới lên trang
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html images/news .github/vnf1/state.json
+          if git diff --cached --quiet; then echo "Không có gì mới"; exit 0; fi
+          changed_page=$(git diff --cached --name-only -- index.html)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Sync VNF1 news"
+          git push || { git pull --rebase && git push; }
+          if [ -n "$changed_page" ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
+
+      - name: Tính mã bộ nhớ tạm
+        id: checked
+        run: echo "hash=$(sha256sum .vnf1-cache/checked.json 2>/dev/null | cut -c1-16)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache/save@v5
+        if: steps.checked.outputs.hash != ''
+        continue-on-error: true
+        with:
+          path: .vnf1-cache
+          key: vnf1-checked-${{ steps.checked.outputs.hash }}
+
+      - name: Báo lỗi nếu VNF1 đổi cấu trúc
+        run: if [ -f .vnf1-failed ]; then cat .vnf1-failed; exit 1; fi
