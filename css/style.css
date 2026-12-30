@@ -119,9 +119,10 @@ h1 { margin-left: -.035em; font-size: 13vw; font-weight: 900; font-stretch: 125%
 .count { color: var(--muted); font-size: var(--text-s); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .sub { margin-top: var(--gap); scroll-margin-top: 3.75rem; font-size: var(--text-2xl); font-weight: 900; font-stretch: 125%; line-height: 1.05; letter-spacing: -.02em; }
+.visuals + .visuals { margin-top: clamp(4rem, 8vw, 7rem); }
 .tabs + .sub { margin-top: clamp(2.5rem, 5vw, 4rem); }
 
-/* ---------- News và Social Clip: 4 bài mỗi hàng ---------- */
+/* ---------- News, Social Clip và Sports Event: 3 ô mỗi hàng ---------- */
 .posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem .9rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
 .post { display: grid; }
 .card { display: flex; flex-direction: column; align-items: stretch; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
@@ -187,6 +188,27 @@ html:has(dialog[open]) { overflow: hidden; }
 .reader figure .clip { margin: 0; }
 .clip[hidden], .post[hidden] { display: none; }
 
+/* Sự kiện: pop-up rộng, chia Material Design và Tournament Operator */
+.event .frame { aspect-ratio: 1800 / 808; } /* bằng tỉ lệ backdrop để không cắt mất logo */
+.event .frame img { object-position: top; }
+dialog.wide { width: min(62rem, calc(100% - 1.5rem)); }
+.event-body { padding: clamp(1.25rem, 5vw, 3.5rem); }
+.event-body h2 { font-size: clamp(1.5rem, 3.4vw, 2.25rem); font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+.event-body section { margin-top: clamp(2rem, 4vw, 3rem); }
+.event-body h3 { font-size: var(--text-xl); font-weight: 900; font-stretch: 125%; line-height: 1.2; text-transform: uppercase; }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 1.25rem 1rem; align-items: start; margin-top: 1.25rem; }
+.gallery a { display: block; transition: box-shadow var(--fast); }
+.gallery a:hover { box-shadow: 0 0 0 2px var(--red); } /* ds-allow-hardcode */
+.gallery a:active { opacity: .8; }
+.gallery img { width: 100%; height: auto; }
+.gallery figcaption { margin-top: .5rem; color: var(--muted); font-size: var(--text-s); line-height: 1.4; }
+.materials { grid-template-columns: 235fr 135fr; } /* standee và cờ cao bằng nhau */
+.materials figure:not(.standee, .sail-flag) { grid-column: 1 / -1; }
+.sail-flag a { border-radius: 0 100% 0 0 / 0 21% 0 0; overflow: hidden; } /* bo theo dáng cờ thật */
+.prizes { grid-template-columns: 664fr 444fr; } /* decal tròn và standee cao bằng nhau */
+.prizes .backdrop, .prizes .trophy-decals { grid-column: 1 / -1; }
+.operations figure:only-child { grid-column: 1 / -1; }
+
 /* Banner phóng lớn */
 .zoom { width: fit-content; max-width: calc(100% - 1.5rem); overflow: hidden; }
 .zoom img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 7rem); }
@@ -212,6 +234,13 @@ footer { border-top: var(--hair) solid var(--line); }
   .season h5 span { display: block; margin-top: .35rem; font-size: var(--text-xl); letter-spacing: 0; }
   .season h5 { position: sticky; top: calc(var(--top) + 5rem); align-self: start; }
   .posters { gap: 1rem; }
+  .materials { grid-template-columns: 446fr 235fr 135fr; }
+  .materials figure.check-in-zone, .materials figure.placard { grid-column: 1; }
+  .materials .standee { grid-area: 3 / 2 / span 2; }
+  .materials .sail-flag { grid-area: 3 / 3 / span 2; }
+  .prizes { grid-template-columns: 1009fr 664fr 444fr; }
+  .prizes .trophy-decals { grid-column: auto; }
+  .operations { grid-template-columns: 1fr 1fr; }
   .season .see-more { grid-column: 2; margin-top: -.75rem; }
 }
 /* ---------- Máy tính ---------- */

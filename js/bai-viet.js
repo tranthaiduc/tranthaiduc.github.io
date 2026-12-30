@@ -90,14 +90,16 @@
     seeMore(season.querySelector('.posters'), season.querySelectorAll('.posters a'), 6, season.querySelector('h5').textContent);
   });
 
-  // Social Banner: bấm vào banner thì mở ảnh lớn, xem tiếp bằng nút hoặc phím mũi tên
-  var banners = Array.prototype.slice.call(document.querySelectorAll('.banners .posters a'));
-  if (banners.length) {
+  // Bấm vào banner hoặc ảnh sự kiện thì mở ảnh lớn, xem tiếp bằng nút hoặc phím mũi tên.
+  // Mỗi nhóm lướt riêng: toàn bộ Social Banner là một nhóm, mỗi sự kiện là một nhóm.
+  var groups = document.querySelectorAll('.banners, .event-body');
+  if (groups.length) {
+    var banners = [];
     var zoom = document.createElement('dialog');
     zoom.className = 'zoom';
     zoom.innerHTML = '<button class="close" type="button" aria-label="Close">×</button><img alt="">' +
-      '<div class="zoom-bar"><button class="step prev" type="button" aria-label="Previous banner"></button>' +
-      '<p aria-live="polite"></p><button class="step next" type="button" aria-label="Next banner"></button></div>';
+      '<div class="zoom-bar"><button class="step prev" type="button" aria-label="Previous image"></button>' +
+      '<p aria-live="polite"></p><button class="step next" type="button" aria-label="Next image"></button></div>';
     document.body.append(zoom);
     var big = zoom.querySelector('img');
     var place = zoom.querySelector('p');
@@ -110,12 +112,16 @@
       zoom.setAttribute('aria-label', big.alt);
       place.textContent = (current + 1) + ' / ' + banners.length;
     };
-    banners.forEach(function (link, index) {
-      link.addEventListener('click', function (e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        show(index);
-        zoom.showModal();
+    groups.forEach(function (group) {
+      var links = Array.prototype.slice.call(group.querySelectorAll('.posters a, .gallery a'));
+      links.forEach(function (link, index) {
+        link.addEventListener('click', function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          banners = links;
+          show(index);
+          zoom.showModal();
+        });
       });
     });
     zoom.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
@@ -126,7 +132,7 @@
     });
     zoom.querySelector('.close').addEventListener('click', function () { zoom.close(); });
     zoom.addEventListener('click', function (e) { if (e.target === zoom) zoom.close(); });
-    // Đóng xong thì trỏ về banner đang xem
+    // Đóng xong thì trỏ về ảnh đang xem
     zoom.addEventListener('close', function () {
       if (banners[current].hidden) banners[current].closest('.season').querySelector('.see-more').click();
       banners[current].focus();
